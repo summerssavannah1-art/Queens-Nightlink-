@@ -36,15 +36,15 @@ The application is deployed and accessible through the Render link below.
 
 ### Main Application Interface
 
-![Queen's NightLink Main Interface](screenshots/main-interface.png)
+![Queen's NightLink Main Interface](screenshots/Screenshot%202026-12-13%20at%205.09.40%20PM.png)
 
 ### Quick Sort Step-by-Step Walkthrough
 
-![Quick Sort Walkthrough](screenshots/sorting-steps.png)
+[Watch the Queen's NightLink Video Demonstration](screenshots/Video%20of%20Queens%20Nightlink%20App.mov)
 
 ### Final Ranked Shuttle Stops
 
-![Final Shuttle Ranking](screenshots/final-ranking.png)
+![Final Shuttle Ranking](screenshots/Screenshot%202026-12-13%20at%205.03.49%20PM.png)
 
 The screenshots demonstrate how users can enter locations, follow the partitioning process, and view the final ranking.
 
