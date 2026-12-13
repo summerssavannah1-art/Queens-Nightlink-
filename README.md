@@ -4,53 +4,201 @@
 
 **Good nights out. Safer rides home.**
 
-## Live Application
+## Chosen Problem
 
-Try Queen's NightLink here: [https://your-render-url.onrender.com](https://queens-nightlink.onrender.com)
+Queen's NightLink is a proposed late-night shuttle prioritization tool designed to help students get between venues and home safely after a night out. The problem is determining which Kingston nightlife locations should receive priority when allocating additional shuttle service.
 
-## Project Overview
+The application ranks bars and other nightlife locations according to their estimated crowd sizes, helping identify where additional shuttle service may be most useful.
 
-Queen's NightLink is a proposed late-night shuttle prioritization tool designed to help students transport safely on a night out. Students are going out no matter what. Where high costs of ride apps often deter students from taking the safe option, this shuttle aims to provide an free alternative.
+## Chosen Algorithm: Quick Sort
 
-The application ranks Kingston nightlife locations according to their estimated crowd sizes, helping identify which locations should receive priority when allocating shuttle services. It is not a measure of actual ride requests.
+This project uses a manually implemented **Quick Sort algorithm** to arrange locations in descending order according to their estimated crowd sizes.
 
-## How It Works
+Quick Sort was selected because it can efficiently organize a list of locations by repeatedly partitioning the data around a pivot. This makes it suitable for demonstrating how a sorting algorithm can help solve a practical prioritization problem.
 
-The application uses a manually implemented Quick Sort algorithm to rank locations in descending order based on estimated crowd size.
+The implementation selects the crowd estimate of the middle item in the current list as its pivot. It then divides the locations into three groups:
 
-Users can:
-- View and edit the list of shuttle locations.
-- Add new locations and estimated crowd sizes.
-- Sort locations by estimated crowd size.
-- Follow the Quick Sort algorithm step by step.
-- View the final ranked list of locations.
+- **Higher:** Locations with larger crowd estimates than the pivot.
+- **Equal:** Locations with crowd estimates equal to the pivot.
+- **Lower:** Locations with smaller crowd estimates than the pivot.
 
-## Algorithm
+The higher and lower groups are recursively sorted before being combined with the equal group to produce the final ranking.
 
-Quick Sort selects a pivot and partitions the locations into three groups:
+The algorithm does not require the original input to be sorted. It assumes that each location has a name and a valid numerical crowd estimate. The application uses nonnegative whole-number estimates.
 
-- Higher: locations with larger estimated crowds.
-- Equal: locations with the same estimated crowd as the pivot.
-- Lower: locations with smaller estimated crowds.
+The algorithm is implemented directly in Python rather than relying on Python's built-in sorting functions.
 
-The algorithm recursively sorts the higher and lower partitions before combining them into the final ranking.
+## Demo
 
-## Technologies
+The application is deployed and accessible through the Render link below.
 
-- Python
-- Gradio
-- Quick Sort
+**Live Application:** [Launch Queen's NightLink](https://queens-nightlink.onrender.com)
 
-## Running the Application
+### Main Application Interface
 
-Install the required dependencies:
+![Queen's NightLink Main Interface](screenshots/main-interface.png)
+
+### Quick Sort Step-by-Step Walkthrough
+
+![Quick Sort Walkthrough](screenshots/sorting-steps.png)
+
+### Final Ranked Shuttle Stops
+
+![Final Shuttle Ranking](screenshots/final-ranking.png)
+
+The screenshots demonstrate how users can enter locations, follow the partitioning process, and view the final ranking.
+
+## Problem Breakdown & Computational Thinking
+
+### Problem Statement
+
+The objective is to prioritize Kingston nightlife locations for additional late-night shuttle service using estimated crowd sizes as an indicator of potential demand.
+
+The application simplifies this decision by ranking locations from the largest estimated crowd to the smallest. It does not measure actual ride requests, determine shuttle capacity, or calculate the most efficient route.
+
+### 1. Decomposition
+
+The problem was divided into smaller tasks:
+
+1. **Collect location data:** Allow users to enter or edit the names of bars and their estimated crowd sizes.
+2. **Prepare the data:** Convert the input into a list of tuples, with each tuple containing a location name and its estimated crowd count.
+3. **Select a pivot:** Choose the crowd count of the middle item in the current list.
+4. **Partition the locations:** Compare each location's crowd count with the pivot and divide the locations into higher, equal, and lower groups.
+5. **Recursively sort the partitions:** Apply Quick Sort to the higher and lower groups until each partition contains fewer than two items.
+6. **Combine the results:** Place the sorted higher group before the equal group, followed by the sorted lower group.
+7. **Display the results:** Present the final ranking and allow users to follow the sorting process step by step.
+
+### 2. Pattern Recognition
+
+The same comparison and partitioning process is repeated throughout Quick Sort.
+
+For each partition, the algorithm:
+
+- Selects a pivot based on a location's crowd count.
+- Compares the other crowd counts against the pivot.
+- Places each location into the higher, equal, or lower group.
+- Repeats the process on the higher and lower groups.
+
+This repeated structure allows the original sorting problem to be divided into progressively smaller tasks.
+
+The algorithm also accounts for locations with identical crowd estimates by placing them in the same equal group rather than repeatedly sorting them into separate partitions.
+
+### 3. Abstraction
+
+The application focuses on the information necessary to make a shuttle-priority decision: the location name and its estimated crowd size.
+
+**Information displayed to the user:**
+
+- The name of each bar or location.
+- Its estimated crowd count.
+- The selected pivot.
+- The higher, equal, and lower partitions.
+- The final ranked list of locations.
+
+**Information abstracted away:**
+
+- The internal mechanics of Python's recursive function calls.
+- Memory allocation and the technical details of how lists are stored.
+- Individual index positions and lower-level operations used to manage the lists.
+
+This keeps the interface focused on the sorting logic and its practical purpose, while still allowing users to understand how each partition is created.
+
+### 4. Algorithm Design: Input → Process → Output
+
+**Input:** Users enter or edit a list of bars or locations and their estimated crowd sizes through the Gradio interface. The application represents the prepared data as a Python list of tuples:
+
+`(location_name, crowd_count)`
+
+**Process:** When the user selects "Sort Stops", the application passes the data to the manually implemented Quick Sort algorithm. The algorithm selects a pivot, partitions the locations into higher, equal, and lower groups, and recursively sorts the higher and lower groups. The application records the sorting steps so users can move through the process using the "Next Step" button.
+
+**Output:** The application displays the final locations in descending order of estimated crowd size, along with a step-by-step explanation of how Quick Sort produced the ranking.
+
+### Flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[User enters or edits locations and crowd estimates]
+    B --> C[Prepare data as a list of tuples]
+    C --> D[Call Quick Sort]
+    D --> E{Does the current list contain fewer than 2 items?}
+    E -->|Yes| F[Return the current list]
+    E -->|No| G[Select middle item's crowd count as pivot]
+    G --> H[Compare crowd estimates with pivot]
+    H --> I[Partition into higher, equal and lower groups]
+    I --> J[Recursively sort higher and lower groups]
+    J --> K[Combine sorted higher, equal and sorted lower groups]
+    F --> L[Return sorted result]
+    K --> L
+    L --> M[Display final ranking and sorting walkthrough]
+    M --> N([End])
+```
+
+## Steps to Run (Local)
+
+The application is built using Python and Gradio.
+
+### Requirements
+
+The project dependencies are listed in `requirements.txt`.
+
+Install the required dependencies using:
 
 ```bash
 pip install -r requirements.txt
+```
 
+### Run the Application
 
-This README gives you a good starting point and explains the limitations of your algorithm rather than overstating what it does.
+After installing the dependencies, run:
 
-**Next:** Run `!ls` again. You should now have all three files: `app.py`, `requirements.txt`, and `README.md`.
+```bash
+python app.py
+```
 
-Once you've confirmed that, we'll move on to GitHub, where we'll store your project before connecting it to Render.
+The application will launch locally and provide a link that can be opened in a web browser.
+
+### Project Files
+
+| File | Description |
+|---|---|
+| `app.py` | Contains the Quick Sort implementation, helper functions, and Gradio interface. |
+| `requirements.txt` | Lists the Python dependencies required to run the application. |
+| `README.md` | Provides project documentation, computational thinking, testing evidence, and instructions. |
+| `screenshots/` | Contains screenshots demonstrating the application and its sorting process. |
+
+## Render Link
+
+The application is publicly deployed using Render.
+
+**[Queen's NightLink – Live Application](https://queens-nightlink.onrender.com)**
+
+**[GitHub Repository – Queen's NightLink](https://github.com/summerssavannah1-art/Queens-Nightlink-)**
+
+## Testing
+
+The application was tested using different input configurations to check that Quick Sort produces the correct descending order and handles different types of input.
+
+| Test | Input | Expected Result | Actual Result |
+|---|---|---|---|
+| Typical input | Overtime (4), Grizzly Grill (42), Stauffer (21), West Campus (17), The Toucan (23). | Locations should be ranked from highest to lowest crowd estimate. | **Passed:** Grizzly Grill (42), The Toucan (23), Stauffer (21), West Campus (17), Overtime (4). |
+| Different input order | Locations entered in a different order. | The algorithm should produce the same descending ranking regardless of the original order. | **Passed:** Locations were correctly ranked in descending order. |
+| Equal crowd estimates | Two or more locations assigned the same crowd estimate. | Locations with equal estimates should be placed together in the equal partition and appear at the same ranking level. | **Passed:** Equal crowd estimates were grouped together correctly. |
+| Single location | A list containing one location. | The location should be returned without further partitioning. | **Passed:** The base case returned the single location correctly. |
+| Empty input | An empty list of locations. | The algorithm should return an empty result without producing an error. | **Passed:** The empty list was handled by the base case without a sorting error. |
+
+The tests were used to verify the sorting order, the handling of equal values, and the algorithm's base cases. The step-by-step walkthrough was also checked to ensure that the selected pivot and resulting partitions were displayed correctly.
+
+## Author & Acknowledgment
+
+**Author:** Savannah Summers  
+**Course:** CISC 121
+
+### Sources and References
+
+- **CISC 121 Project Guidelines (Fall 2026):** Course-provided assignment instructions and marking rubric. The project structure, algorithm requirements, computational thinking criteria, and testing requirements were based on these guidelines.
+- **[Gradio Documentation](https://www.gradio.app/docs/):** Referenced for the Gradio components, Blocks interface, and event listeners used to build the application.
+- **[GitHub Documentation – Creating Diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams):** Referenced for embedding the Mermaid flowchart in this README.
+
+### AI Acknowledgment
+
+OpenAI ChatGPT was used as a supplementary learning and development resource to assist with understanding algorithm concepts, troubleshooting Python and Gradio code, debugging, and organizing and editing project documentation. The author reviewed, integrated, and tested the application throughout development.
