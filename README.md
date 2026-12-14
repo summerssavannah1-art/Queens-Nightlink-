@@ -10,7 +10,7 @@ Queen's NightLink is a proposed late-night shuttle prioritization tool designed 
 
 Have you ever been the person in your friend group who lives farther away and feels hesitant to join a night out because getting home means walking alone at night? Have you been encouraged to "just take an Uber!", knowing full well that means spending 20 dollars you can't afford? This is an incredibly common narrative at Queen's University.
 
-This is a familiar concern for many Queen's University students. When rideshare services are too expensive, students may feel they have little choice but to walk home alone, often through poorly lit public spaces. These concerns can be particularly significant for women, who often feel more vulnerable travelling alone at night. Additionally, Kingston's winter conditions can make walking less appealing and discourage students from participating in social activities. This shuttle service provides a free and safe alternative to walking alone at night and aims to keep student quality of life high throughout the year.
+This is a familiar concern for many Queen's University students. When rideshare services are too expensive, students may feel they have little choice but to walk home alone, often through poorly lit public spaces. These concerns can be particularly significant for women, who often feel more vulnerable travelling alone at night. Additionally, Kingston's winter conditions can make walking less appealing and discourage students from participating in social activities. This shuttle service would provide a free and safe alternative to walking alone at night and aims to keep student quality of life high throughout the year.
 
 By identifying the locations with the highest estimated demand, the Queen's NightLink demonstrates how a shuttle could prioritize stops to serve more students. Its broader goal is to make getting home more accessible, encourage social participation, and contribute to a safer and more inclusive campus experience.
 
@@ -31,37 +31,6 @@ Using three groups also allows the algorithm to handle stops with identical crow
 Quick Sort has an average time complexity of O(n log n), although its worst-case time complexity is O(n²). It does not require pre-sorted input. For this application, each stop is represented by a name and a numerical crowd estimate, and the algorithm compares the crowd estimates while keeping each stop associated with its name.
 
 The user can follow the sorting process through the visual simulation, which displays the selected pivot and the higher, equal, and lower partitions before showing the final ranking. The resulting order can help identify which locations may need shuttle service first. However, crowd estimates are only a proxy for potential demand; the algorithm does not account for actual ride requests, shuttle capacity, or travel distances.
-
-## Testing & Verification
-
-I tested the application using different inputs and edge cases to check that Quick Sort produced the expected descending order and that the visual simulation could handle different list sizes.
-
-| Test | What was tested | Expected behaviour | Result |
-|---|---|---|---|
-| Typical dataset | Five stops with different crowd estimates | Stops are ranked from highest to lowest crowd estimate. | Passed |
-| Different input order | Stops entered in a different order | The final ranking is still in descending order. | Passed |
-| Empty input | An empty list of stops | The application handles the absence of data without attempting to sort nonexistent stops. | Passed |
-| Single-item input | A list containing one stop | The stop is returned unchanged. | Passed |
-| Equal crowd estimates | Stops with matching crowd estimates | Stops with equal values are grouped together in the sorting process. | Passed |
-
-### Example Run
-
-**Input:**
-- Overtime — 4
-- Grizzly Grill — 42
-- Stauffer — 21
-- West Campus — 17
-- The Toucan — 23
-
-**Expected and actual output:**
-
-1. Grizzly Grill — 42
-2. The Toucan — 23
-3. Stauffer — 21
-4. West Campus — 17
-5. Overtime — 4
-
-The application successfully produced the correct descending ranking. The visual simulation also displayed the partitioning process, recursive sorting steps, and final result.
 
 ## Demo
 
@@ -95,7 +64,7 @@ The application simplifies this decision by ranking locations from the largest e
 
 The problem was divided into smaller tasks:
 
-1. **Collect location data:** Allow users to enter or edit the names of bars and their estimated crowd sizes.
+1. **Collect location data:** Allow users to enter or edit the names of bars and student housing locations and their estimated crowd sizes.
 2. **Prepare the data:** Convert the input into a list of tuples, with each tuple containing a location name and its estimated crowd count.
 3. **Select a pivot:** Choose the crowd count of the middle item in the current list.
 4. **Partition the locations:** Compare each location's crowd count with the pivot and divide the locations into higher, equal, and lower groups.
