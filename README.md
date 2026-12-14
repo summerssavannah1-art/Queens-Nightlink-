@@ -12,7 +12,7 @@ Have you ever been the person in your friend group who lives farther away and fe
 
 This is a familiar concern for many Queen's University students. When rideshare services are too expensive, students may feel they have little choice but to walk home alone, often through poorly lit public spaces. These concerns can be particularly significant for women, who often feel more vulnerable travelling alone at night. Additionally, Kingston's winter conditions can make walking less appealing and discourage students from participating in social activities. This shuttle service provides a free and safe alternative to walking alone at night and aims to keep student quality of life high throughout the year.
 
-Queen's NightLink explores a free, late-night shuttle service as an alternative to walking alone or paying for an expensive rideshare. By identifying the locations with the highest estimated demand, the app demonstrates how a shuttle could prioritize stops to serve more students. Its broader goal is to make getting home more accessible, encourage social participation, and contribute to a safer and more inclusive campus experience.
+By identifying the locations with the highest estimated demand, the Queen's NightLink demonstrates how a shuttle could prioritize stops to serve more students. Its broader goal is to make getting home more accessible, encourage social participation, and contribute to a safer and more inclusive campus experience.
 
 The application ranks student housing and nightlife locations according to their estimated crowd sizes, helping identify where additional shuttle service may be most useful.
 
