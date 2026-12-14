@@ -6,9 +6,11 @@
 
 ## Chosen Problem
 
-Queen's NightLink is a proposed late-night shuttle prioritization tool designed to help students get between venues and home safely after a night out. The problem is determining which Kingston nightlife locations should receive priority when allocating additional shuttle service.
+Queen's NightLink is a proposed late-night shuttle prioritization tool designed to help students get between venues and home safely after a night out. Where drive apps can be costly, students, and specifically women are more than likely to walk through dark public spaces to get to their destination, putting them in a vulnerable position. More, student satisfaction levels decrease in winter months because the cold disincentivizes socialization. This shuttle service provides a free and safe alternative and aims to keep student quality of life high. 
 
-The application ranks bars and other nightlife locations according to their estimated crowd sizes, helping identify where additional shuttle service may be most useful.
+With this goal in mind, this app aims to determine which Kingston nightlife locations should receive priority when allocating additional shuttle service.
+
+The application ranks student housing and nightlife locations according to their estimated crowd sizes, helping identify where additional shuttle service may be most useful.
 
 ## Chosen Algorithm: Quick Sort
 
