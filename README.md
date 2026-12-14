@@ -18,21 +18,50 @@ The application ranks student housing and nightlife locations according to their
 
 ## Chosen Algorithm: Quick Sort
 
-This project uses a manually implemented **Quick Sort algorithm** to arrange locations in descending order according to their estimated crowd sizes.
+I chose Quick Sort because the shuttle stop ranking problem involves organizing locations according to their estimated crowd sizes, allowing stops with potentially higher demand to be prioritized. Quick Sort is well suited to this task because it efficiently organizes numerical values without requiring the original data to be in any particular order.
 
-Quick Sort was selected because it can efficiently organize a list of locations by repeatedly partitioning the data around a pivot. This makes it suitable for demonstrating how a sorting algorithm can help solve a practical prioritization problem.
-
-The implementation selects the crowd estimate of the middle item in the current list as its pivot. It then divides the locations into three groups:
+My implementation uses the middle element's crowd estimate as the pivot. It then divides the stops into three groups: those with higher crowd estimates, those with equal estimates, and those with lower estimates. The algorithm recursively sorts the higher and lower groups before combining them, placing the highest-demand stops first:
 
 - **Higher:** Locations with larger crowd estimates than the pivot.
 - **Equal:** Locations with crowd estimates equal to the pivot.
 - **Lower:** Locations with smaller crowd estimates than the pivot.
 
-The higher and lower groups are recursively sorted before being combined with the equal group to produce the final ranking.
+Using three groups also allows the algorithm to handle stops with identical crowd estimates without repeatedly separating equal values. The middle-element pivot makes the partitioning process straightforward to demonstrate visually.
 
-The algorithm does not require the original input to be sorted. It assumes that each location has a name and a valid numerical crowd estimate. The application uses nonnegative whole-number estimates.
+Quick Sort has an average time complexity of O(n log n), although its worst-case time complexity is O(n²). It does not require pre-sorted input. For this application, each stop is represented by a name and a numerical crowd estimate, and the algorithm compares the crowd estimates while keeping each stop associated with its name.
 
-The algorithm is implemented directly in Python rather than relying on Python's built-in sorting functions.
+The user can follow the sorting process through the visual simulation, which displays the selected pivot and the higher, equal, and lower partitions before showing the final ranking. The resulting order can help identify which locations may need shuttle service first. However, crowd estimates are only a proxy for potential demand; the algorithm does not account for actual ride requests, shuttle capacity, or travel distances.
+
+## Testing & Verification
+
+I tested the application using different inputs and edge cases to check that Quick Sort produced the expected descending order and that the visual simulation could handle different list sizes.
+
+| Test | What was tested | Expected behaviour | Result |
+|---|---|---|---|
+| Typical dataset | Five stops with different crowd estimates | Stops are ranked from highest to lowest crowd estimate. | Passed |
+| Different input order | Stops entered in a different order | The final ranking is still in descending order. | Passed |
+| Empty input | An empty list of stops | The application handles the absence of data without attempting to sort nonexistent stops. | Passed |
+| Single-item input | A list containing one stop | The stop is returned unchanged. | Passed |
+| Equal crowd estimates | Stops with matching crowd estimates | Stops with equal values are grouped together in the sorting process. | Passed |
+
+### Example Run
+
+**Input:**
+- Overtime — 4
+- Grizzly Grill — 42
+- Stauffer — 21
+- West Campus — 17
+- The Toucan — 23
+
+**Expected and actual output:**
+
+1. Grizzly Grill — 42
+2. The Toucan — 23
+3. Stauffer — 21
+4. West Campus — 17
+5. Overtime — 4
+
+The application successfully produced the correct descending ranking. The visual simulation also displayed the partitioning process, recursive sorting steps, and final result.
 
 ## Demo
 
