@@ -8,11 +8,11 @@
 
 Queen's NightLink is a proposed late-night shuttle prioritization tool designed to help students get between venues and home safely after a night out. 
 
-Have you ever been the one on a night out with friends who lives far away, and felt nervous to meet your friends, because it meant walking by yourself at night? Have you been encouraged to "just take an Uber!", knowing full well that means spending 20 dollars you can't afford? This is an incredibly common narrative at Queen's University.
+Have you ever been the person in your friend group who lives farther away and feels hesitant to join a night out because getting home means walking alone at night? Have you been encouraged to "just take an Uber!", knowing full well that means spending 20 dollars you can't afford? This is an incredibly common narrative at Queen's University.
 
-Where drive apps can be costly, students, and specifically women are more than likely to walk through dark public spaces to get to their destination, putting them in a vulnerable position. More, student satisfaction levels decrease in winter months because the cold disincentivizes socialization. This shuttle service provides a free and safe alternative to walking alone at night and aims to keep student quality of life high. 
+This is a familiar concern for many Queen's University students. When rideshare services are too expensive, students may feel they have little choice but to walk home alone, often through poorly lit public spaces. These concerns can be particularly significant for women, who often feel more vulnerable travelling alone at night. Additionally, Kingston's winter conditions can make walking less appealing and discourage students from participating in social activities. This shuttle service provides a free and safe alternative to walking alone at night and aims to keep student quality of life high throughout the year.
 
-With this goal in mind, this app aims to determine which Kingston nightlife locations should receive priority when allocating additional shuttle service.
+Queen's NightLink explores a free, late-night shuttle service as an alternative to walking alone or paying for an expensive rideshare. By identifying the locations with the highest estimated demand, the app demonstrates how a shuttle could prioritize stops to serve more students. Its broader goal is to make getting home more accessible, encourage social participation, and contribute to a safer and more inclusive campus experience.
 
 The application ranks student housing and nightlife locations according to their estimated crowd sizes, helping identify where additional shuttle service may be most useful.
 
